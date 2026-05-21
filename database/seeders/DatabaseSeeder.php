@@ -11,9 +11,10 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::create([
-            'name' => 'Admin Amikom',
+        User::firstOrCreate([
             'email' => 'admin@amikom.ac.id',
+        ], [
+            'name' => 'Admin Amikom',
             'password' => bcrypt('password'),
             'role' => 'admin',
         ]);
@@ -99,5 +100,8 @@ class DatabaseSeeder extends Seeder
             'stock' => 16,
             'poster_path' => 'posters/valorant-rumble.png',
         ]);
+
+        // Partners seeder: dummy partners
+        $this->call(\Database\Seeders\PartnerSeeder::class);
     }
 }

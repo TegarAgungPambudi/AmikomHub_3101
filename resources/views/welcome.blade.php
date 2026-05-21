@@ -52,6 +52,30 @@
         </div>
     </section>
 
+    <!-- Partners Section -->
+    <section class="max-w-7xl mx-auto px-6 pb-12">
+        <div class="flex justify-between items-end mb-8">
+            <div>
+                <h2 class="text-3xl font-extrabold mb-2">Partner Pendukung</h2>
+                <p class="text-slate-500 font-medium">Kolaborasi yang membantu event berjalan lebih kuat.</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            @forelse ($partners as $partner)
+                <div class="bg-white rounded-3xl border border-slate-100 shadow-sm p-5 flex flex-col items-center justify-center text-center hover:shadow-lg transition">
+                    <img src="{{ $partner->logo_url ?? 'https://placehold.co/200x200?text=Partner' }}" alt="{{ $partner->name }}"
+                        class="w-20 h-20 object-contain rounded-2xl mb-4">
+                    <p class="font-bold text-slate-700 leading-tight">{{ $partner->name }}</p>
+                </div>
+            @empty
+                <div class="col-span-full bg-white rounded-3xl border border-dashed border-slate-200 p-10 text-center text-slate-500">
+                    Belum ada partner yang ditampilkan.
+                </div>
+            @endforelse
+        </div>
+    </section>
+
     <!-- Events Grid -->
     <section id="events" class="max-w-7xl mx-auto px-6 py-20">
         <div class="flex justify-between items-end mb-12">
